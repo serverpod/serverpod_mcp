@@ -356,10 +356,11 @@ packages:
   starguide_client:
     dependency: "direct main"
     description:
-      path: "../starguide/starguide_client"
-      relative: true
-    source: path
-    version: "0.0.0"
+      name: starguide_client
+      sha256: "67b301bbfeb4572e0344e5bc8e1bc1e74989ff28551c0323e212a9760334df62"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.1"
   stream_channel:
     dependency: transitive
     description:

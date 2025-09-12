@@ -1,19 +1,18 @@
 name: serverpod_mcp
-description: A sample command-line application.
+description: A Serverpod MCP (Model Context Protocol) server that provides access to Serverpod documentation and guides.
 version: 0.1.0
-publish_to: none
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/serverpod/serverpod_mcp
+
+executables:
+  serverpod_mcp: serverpod_mcp
 
 environment:
   sdk: ^3.8.1
 
-# Add regular dependencies here.
 dependencies:
   config: ^0.7.2
   dart_mcp: ^0.3.3
-  starguide_client:
-    path: ../starguide/starguide_client
-  # path: ^1.8.0
+  starguide_client: ^0.1.1
 
 dev_dependencies:
   lints: ^5.0.0
