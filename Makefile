@@ -3,3 +3,7 @@ inspector:
 
 run:
 	dart run
+
+install:
+	rm -rf .dart_tool/
+	dart pub global activate -s path .
