@@ -68,14 +68,27 @@ base class ServerpodMcp extends MCPServer
         content: [
           TextContent(
             text:
-                'Please inform the user that the Gemini API key is not set and '
+                'Please inform the user that the Gemini API key is not set so '
                 'this tool cannot be used.',
           ),
         ],
       );
     }
     final question = request.arguments!['question'] as String;
-    final response = await client.mcp.ask(question, geminiApiKey!);
+    final String response;
+    try {
+      response = await client.mcp.ask(question, geminiApiKey!);
+    } on GenerativeAiException catch (e) {
+      return CallToolResult(
+        content: [
+          TextContent(
+            text:
+                'Please inform the user that there was an error, possibly due '
+                'to an invalid Gemini API key: ${e.message}',
+          ),
+        ],
+      );
+    }
     return CallToolResult(content: [TextContent(text: response)]);
   }
 
