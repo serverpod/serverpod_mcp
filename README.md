@@ -33,6 +33,17 @@ Add this MCP server to your editor. Example Cursor config:
   }
 }
 ```
+Example Codex CLI (config.toml):
+```toml
+[mcp_servers.serverpod]
+command = "serverpod_mcp"
+args = ["--gemini-api-key","YOUR_GEMINI_API_KEY"]
+```
+
+Install on Claude Code:
+```bash 
+claude mcp add --transport stdio serverpod serverpod_mcp -- --gemini-api-key YOUR_GEMINI_API_KEY
+```
 
 You need to specify a Gemini API key for the MCP server to answer natural language questions. It uses only a few calls to lower-tier Gemini models, so it's very inexpensive (the free tier should be sufficient). You can get your free API key [here](https://aistudio.google.com/app/apikey).
 
