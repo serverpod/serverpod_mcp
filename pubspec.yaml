@@ -1,6 +1,6 @@
 name: serverpod_mcp
 description: A Serverpod MCP (Model Context Protocol) server that provides access to Serverpod documentation and guides.
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/serverpod/serverpod_mcp
 
 executables:

@@ -83,8 +83,22 @@ base class ServerpodMcp extends MCPServer
         content: [
           TextContent(
             text:
-                'Please inform the user that there was an error, possibly due '
-                'to an invalid Gemini API key: ${e.message}',
+                'Please inform the user that there was an error with the '
+                'ask-docs service. This may be caused by an invalid Gemini '
+                'API key, a deprecated embedding model, or a temporary issue '
+                'with the Serverpod AI backend: ${e.message}',
+          ),
+        ],
+      );
+    } catch (e) {
+      log(LoggingLevel.error, 'Unexpected error in ask-docs: $e');
+      return CallToolResult(
+        content: [
+          TextContent(
+            text:
+                'Please inform the user that the ask-docs service is '
+                'currently unavailable. This may be a temporary issue with '
+                'the Serverpod AI backend.',
           ),
         ],
       );
